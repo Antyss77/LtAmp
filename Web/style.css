@@ -343,6 +343,26 @@ footer {
     padding: 18px 0 0;
 }
 
+footer p {
+    margin: 0 0 10px;
+}
+
+.github-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #e9943d;
+    font-size: 12px;
+    font-weight: 650;
+    text-decoration: none;
+    transition: color .15s, opacity .15s;
+}
+
+.github-link:hover {
+    color: #ffad58;
+    text-decoration: underline;
+}
+
 @media (max-width: 560px) {
     .container {
         width: min(100% - 22px, 760px);
