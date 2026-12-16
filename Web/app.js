@@ -10,6 +10,7 @@ let receiveTimeout = null;
 let heartbeatTimer = null;
 let exportInProgress = false;
 let dspDefinitions = [];
+let displayOrder = null;
 
 const connectButton = document.getElementById("connect-button");
 const disconnectButton = document.getElementById("disconnect-button");
@@ -151,6 +152,16 @@ async function loadDspDefinitions() {
         }
 
         dspDefinitions = await response.json();
+
+        const orderResponse = await fetch("./display-order.json");
+
+if (!orderResponse.ok) {
+    throw new Error(
+        `Could not load display-order.json: HTTP ${orderResponse.status}`
+    );
+}
+
+displayOrder = await orderResponse.json();
 
         log(`${dspDefinitions.length} Fender definitions loaded.`);
     } catch (error) {
@@ -353,6 +364,7 @@ function formatParameter(definition, rawValue) {
 // Preset formatting
 // --------------------------------------------------
 
+
 function formatPreset(preset) {
     const output = [];
 
@@ -364,7 +376,21 @@ function formatPreset(preset) {
     output.push(`Preset: ${displayName}`);
     output.push("");
 
-    for (const node of preset.audioGraph?.nodes || []) {
+    const nodes = [...(preset.audioGraph?.nodes || [])];
+
+    const blockOrder = displayOrder?.blockOrder || [];
+
+    nodes.sort((a, b) => {
+        const indexA = blockOrder.indexOf(a.nodeId);
+        const indexB = blockOrder.indexOf(b.nodeId);
+
+        return (
+            (indexA === -1 ? Infinity : indexA) -
+            (indexB === -1 ? Infinity : indexB)
+        );
+    });
+
+    for (const node of nodes) {
         const definition = dspDefinitions.find(
             item => item.FenderId === node.FenderId
         );
@@ -386,37 +412,67 @@ function formatPreset(preset) {
         const uiParameters = definition.ui?.uiParameters;
 
         if (!uiParameters) {
+            output.push("");
             continue;
         }
 
-for (const ui of uiParameters) {
-    const parameterName = ui.controlId;
+        const parameterRules =
+            displayOrder?.parameters?.[node.nodeId] ||
+            displayOrder?.parameters?.[effectName] ||
+            [];
 
-    if (!Object.prototype.hasOwnProperty.call(
-        node.dspUnitParameters,
-        parameterName
-    )) {
-        continue;
-    }
+        const orderedParameters = [];
 
-    const rawValue = node.dspUnitParameters[parameterName];
-    const displayValue = formatParameter(ui, rawValue);
+        // First: parameters explicitly defined in our rules.
+        for (const rule of parameterRules) {
+            const parameter = uiParameters.find(ui =>
+                ui.controlId?.toUpperCase() === rule.toUpperCase() ||
+                ui.displayName?.trim().toUpperCase() === rule.toUpperCase()
+            );
 
-    if (displayValue !== null) {
-        const label = (
-            ui.displayName || ui.controlId
-        ).trim().toUpperCase();
+            if (
+                parameter &&
+                !orderedParameters.includes(parameter)
+            ) {
+                orderedParameters.push(parameter);
+            }
+        }
 
-        output.push(`  ${label}: ${displayValue}`);
-    }
-}
+        // Then: all remaining parameters in Fender's original order.
+        for (const ui of uiParameters) {
+            if (!orderedParameters.includes(ui)) {
+                orderedParameters.push(ui);
+            }
+        }
 
-output.push("");
+        for (const ui of orderedParameters) {
+            const parameterName = ui.controlId;
 
+            if (!Object.prototype.hasOwnProperty.call(
+                node.dspUnitParameters,
+                parameterName
+            )) {
+                continue;
+            }
+
+            const rawValue = node.dspUnitParameters[parameterName];
+            const displayValue = formatParameter(ui, rawValue);
+
+            if (displayValue !== null) {
+                const label = (
+                    ui.displayName || ui.controlId
+                ).trim().toUpperCase();
+
+                output.push(`  ${label}: ${displayValue}`);
+            }
+        }
+
+        output.push("");
     }
 
     return output.join("\n");
 }
+
 
 // --------------------------------------------------
 // Interface helpers
