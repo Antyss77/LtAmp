@@ -1,0 +1,158 @@
+
+{
+  "blockOrder": [
+    "amp",
+    "stomp",
+    "mod",
+    "delay",
+    "reverb"
+  ],
+  "parameters": {
+    "amp": [
+      "GAIN",
+      "VOLUME",
+      "TREBLE",
+      "MIDDLE",
+      "BASS"
+    ],
+
+    "OVERDRIVE": [
+      "LEVEL",
+      "GAIN",
+      "LOW",
+      "MID",
+      "HIGH"
+    ],
+    "BLUES DRIVE": [
+      "LEVEL",
+      "GAIN",
+      "TONE",
+      "BLEND"
+    ],
+    "MYTH DRIVE": [
+      "LEVEL",
+      "GAIN",
+      "TREBLE"
+    ],
+    "ROCK DIRT": [
+      "LEVEL",
+      "DISTORT",
+      "FILTER"
+    ],
+    "FUZZ": [
+      "LEVEL",
+      "GAIN",
+      "VARI"
+    ],
+    "BIG FUZZ": [
+      "LEVEL",
+      "TONE",
+      "GAIN"
+    ],
+    "OCTOBOT": [
+      "DIRECT",
+      "DOWN",
+      "SIZZLE"
+    ],
+    "SUSTAIN": [
+      "SENSE",
+      "LEVEL"
+    ],
+    "METAL GATE": [
+      "THRESH"
+    ],
+    "5 BAND EQ": [
+      "LOW",
+      "LOW MID",
+      "MID",
+      "HIGH MID",
+      "HIGH"
+    ],
+
+    "CHORUS": [
+      "LEVEL",
+      "SPEED",
+      "DEPTH"
+    ],
+    "FLANGER": [
+      "LEVEL",
+      "SPEED",
+      "DEPTH",
+      "FEEDBACK"
+    ],
+    "VIBRATONE": [
+      "LEVEL",
+      "SPEED",
+      "DEPTH",
+      "FEEDBACK",
+      "PHASE"
+    ],
+    "TREMOLO": [
+      "LEVEL",
+      "SPEED"
+    ],
+    "PHASER": [
+      "LEVEL",
+      "SPEED",
+      "DEPTH"
+    ],
+    "STEP FILTER": [
+      "LEVEL",
+      "SPEED",
+      "RESONATE",
+      "LOW FREQ",
+      "HI FREQ"
+    ],
+    "TOUCH WAH": [
+      "LEVEL",
+      "THRESH",
+      "MODE",
+      "FILTER",
+      "PEAK"
+    ],
+
+    "DELAY": [
+      "LEVEL",
+      "TIME",
+      "FEEDBACK",
+      "TONE"
+    ],
+    "REVERSE": [
+      "LEVEL",
+      "TIME",
+      "FEEDBACK"
+    ],
+    "ECHO": [
+      "LEVEL",
+      "TIME",
+      "FEEDBACK",
+      "WOW"
+    ],
+
+    "LARGE HALL": [
+      "LEVEL",
+      "DECAY",
+      "TONE"
+    ],
+    "SMALL ROOM": [
+      "LEVEL",
+      "DECAY",
+      "TONE"
+    ],
+    "SPRING 65": [
+      "LEVEL",
+      "DECAY",
+      "TONE"
+    ],
+    "PLATE": [
+      "LEVEL",
+      "DECAY",
+      "TONE"
+    ],
+    "ARENA": [
+      "LEVEL",
+      "DECAY",
+      "TONE"
+    ]
+  }
+}
