@@ -389,29 +389,30 @@ function formatPreset(preset) {
             continue;
         }
 
-        for (const [parameterName, rawValue] of Object.entries(
-            node.dspUnitParameters
-        )) {
-            const ui = uiParameters.find(
-                item => item.controlId === parameterName
-            );
+for (const ui of uiParameters) {
+    const parameterName = ui.controlId;
 
-            if (!ui) {
-                continue;
-            }
+    if (!Object.prototype.hasOwnProperty.call(
+        node.dspUnitParameters,
+        parameterName
+    )) {
+        continue;
+    }
 
-            const displayValue = formatParameter(ui, rawValue);
+    const rawValue = node.dspUnitParameters[parameterName];
+    const displayValue = formatParameter(ui, rawValue);
 
-            if (displayValue !== null) {
-                const label = (
-                    ui.displayName || ui.controlId
-                ).trim().toUpperCase();
+    if (displayValue !== null) {
+        const label = (
+            ui.displayName || ui.controlId
+        ).trim().toUpperCase();
 
-                output.push(`  ${label}: ${displayValue}`);
-            }
-        }
+        output.push(`  ${label}: ${displayValue}`);
+    }
+}
 
-        output.push("");
+output.push("");
+
     }
 
     return output.join("\n");
