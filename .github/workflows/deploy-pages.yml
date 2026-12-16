@@ -4,9 +4,9 @@ name: Deploy Mustang LT25 Web Exporter
 on:
   push:
     branches:
-      - feature/web-preset-export
+      - main
   workflow_dispatch:
-
+  
 permissions:
   contents: read
   pages: write
